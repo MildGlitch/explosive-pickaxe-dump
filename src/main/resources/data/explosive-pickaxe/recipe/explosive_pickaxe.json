@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "TTT",
+    "TPT",
+    "TTT"
+  ],
+  "key": {
+    "T": "minecraft:tnt",
+    "P": "minecraft:netherite_pickaxe"
+  },
+  "result": {
+    "id": "explosive-pickaxe:explosive_pickaxe",
+    "count": 1
+  }
+}
