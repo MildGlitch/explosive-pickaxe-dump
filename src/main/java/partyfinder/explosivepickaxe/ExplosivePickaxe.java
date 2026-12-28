@@ -1,11 +1,12 @@
 package partyfinder.explosivepickaxe;
 
 import net.fabricmc.api.ModInitializer;
-
 import net.minecraft.resources.Identifier;
-
+import net.minecraft.world.level.Level;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import partyfinder.explosivepickaxe.item.ModItems;
 
 public class ExplosivePickaxe implements ModInitializer {
 	public static final String MOD_ID = "explosive-pickaxe";
@@ -17,11 +18,12 @@ public class ExplosivePickaxe implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		// This code runs as soon as Minecraft is in a mod-load-ready state.
-		// However, some things (like resources) may still be uninitialized.
-		// Proceed with mild caution.
-
-		LOGGER.info("Hello Fabric world!");
+		ModItems.registerModItems();
+		PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
+			if (player.getMainHandItem().is(ModItems.EXPLOSIVE_PICKAXE)) {
+				world.explode(player, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, 2.0F, Level.ExplosionInteraction.BLOCK);
+			}
+		});
 	}
 
 	public static Identifier id(String path) {
