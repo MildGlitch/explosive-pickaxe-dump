@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "explosive-pickaxe",
+	"version": "${version}",
+	"name": "Explosive Pickaxe",
+	"description": "A mod that solves your dreams of having a pickaxe that explodes!",
+	"authors": [
+		"PartyFinder"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "MIT-License",
+	"icon": "assets/explosive-pickaxe/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"partyfinder.explosivepickaxe.ExplosivePickaxe"
+		],
+		"client": [
+			"partyfinder.explosivepickaxe.client.ExplosivePickaxeClient"
+		],
+		"fabric-datagen": [
+			"partyfinder.explosivepickaxe.client.ExplosivePickaxeDataGenerator"
+		]
+	},
+	"mixins": [
+		"explosive-pickaxe.mixins.json",
+		{
+			"config": "explosive-pickaxe.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
